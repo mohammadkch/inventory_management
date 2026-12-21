@@ -20,6 +20,7 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
 
             $table->unique(['tenant_id', 'sku']);
+            $table->unique(['tenant_id', 'id']);
         });
     }
 

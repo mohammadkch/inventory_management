@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Override;
 
 class Warehouse extends Model
 {
@@ -16,5 +18,11 @@ class Warehouse extends Model
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);
+    }
+
+
+    public function stockLevels(): HasMany
+    {
+        return parent::hasMany(StockLevel::class);
     }
 }
