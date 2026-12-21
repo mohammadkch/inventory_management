@@ -13,7 +13,9 @@ return new class extends Migration
     {
         Schema::create('tenants', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->string('subdomain', 64);
+            $table->strint('name');
+            $table->timestamps('created_at')->useCurrnt();
         });
     }
 
