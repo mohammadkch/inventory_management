@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('name');
             $table->string('location');
             $table->timestamp('created_at')->useCurrent();
+
+            $table->unique(['tenant_id', 'id']);
+
         });
     }
 

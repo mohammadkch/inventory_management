@@ -32,13 +32,11 @@ return new class extends Migration
             $table->index(['tenant_id', 'id']);
 
             $table->foreign(['tenant_id', 'product_id'])
-                ->references(['tenant_id', 'id'])
-                ->on('products')
+                ->references(['tenant_id', 'id'])->on('products')
                 ->restrictOnDelete();
 
             $table->foreign(['tenant_id', 'warehouse_id'])
-                ->references(['tenant_id', 'id'])
-                ->on('warehouses')
+                ->references(['tenant_id', 'id'])->on('warehouses')
                 ->restrictOnDelete();
 
 

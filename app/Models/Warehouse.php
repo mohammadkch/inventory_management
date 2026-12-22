@@ -25,4 +25,9 @@ class Warehouse extends Model
     {
         return parent::hasMany(StockLevel::class);
     }
+
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class);
+    }
 }

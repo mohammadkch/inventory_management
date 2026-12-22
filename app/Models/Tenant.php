@@ -28,4 +28,8 @@ class Tenant extends Model
         return $this->hasMany(StockLevel::class);
     }
 
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class);
+    }
 }
