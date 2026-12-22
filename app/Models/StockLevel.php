@@ -5,10 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+use App\Models\Concerns\BelongsToTenant;
+
 class StockLevel extends Model
 {
 
- public const CREATED_AT = null;
+    use BelongsToTenant;
+    public const CREATED_AT = null;
 
     protected $fillable = [
         'product_id',
