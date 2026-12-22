@@ -12,3 +12,11 @@ Route::get('/test-tenant', function (TenantContext $tenantContext) {
 Route::get('/test-products', function () {
     return Product::all();
 });
+
+Route::post('/test-products', function () {
+    return Product::create([
+        'sku' => 'P-200',
+        'name' => 'Monitor',
+        'unit_price' => 500,
+    ]);
+});
