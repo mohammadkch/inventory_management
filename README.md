@@ -12,8 +12,8 @@ A multi-tenant inventory management REST API built with Laravel.
 ## Implemented
 
 - Database migrations and Eloquent models with relationships.
-- Composite foreign keys and unique constraints for data integrity.
-- Tenant resolution through the `X-Tenant-ID` request header.
+- Composite foreign keys and unique constraints.
+- Tenant resolution through the `X-Tenant-ID` header.
 - Tenant isolation using Eloquent Global Scopes.
 - Automatic tenant assignment on model creation.
 - Stock-in, stock-out and atomic warehouse transfers.
@@ -22,32 +22,42 @@ A multi-tenant inventory management REST API built with Laravel.
 - Insufficient stock exception handling.
 - Form Request validation and API Resources.
 - Stock level filtering and cursor pagination.
+- Product movement history by SKU.
+- Inventory reconciliation and discrepancy logging.
 
 ## Database
 
-A database dump containing the current schema and sample data is included in `inventory_management.sql`.
+A database dump containing the schema and sample data is included in `inventory_management.sql`.
 
-## Available Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | POST | /api/stock-movements | Record a stock movement |
 | GET | /api/stock-levels | Retrieve current stock levels |
+| GET | /api/products/{sku}/history | Retrieve product movement history |
 
 ## Example Requests
 
-Retrieve stock levels for a tenant:
+Retrieve stock levels:
 
 ```bash
 curl -H "X-Tenant-ID: 1" \
   "http://127.0.0.1:8000/api/stock-levels"
 ```
 
-Filter stock levels by product and warehouse:
+Filter by product and warehouse:
 
 ```bash
 curl -H "X-Tenant-ID: 1" \
   "http://127.0.0.1:8000/api/stock-levels?product_id=5&warehouse_id=1"
+```
+
+Retrieve product history:
+
+```bash
+curl -H "X-Tenant-ID: 1" \
+  "http://127.0.0.1:8000/api/products/P-100/history"
 ```
 
 Record a stock movement:
@@ -65,14 +75,24 @@ curl -X POST "http://127.0.0.1:8000/api/stock-movements" \
   }'
 ```
 
+## Inventory Reconciliation
+
+Run the following command for a specific tenant:
+
+```bash
+php artisan inventory:reconcile 1
+```
+
+The command recalculates inventory from stock movements, compares it with current stock levels and logs discrepancies without modifying inventory.
+
 ## Remaining Tasks
 
-- Product stock movement history endpoint.
-- Stock reconciliation command.
-- Automated tests and concurrency testing.
+- Complete automated feature tests.
+- Concurrency testing with 100 simultaneous stock-out operations.
 - Performance benchmarking with one million stock level records.
-- Index optimization and final documentation.
+- Additional index optimization 
 
 ## Project Status
 
-Work in progress. Stock operations and tenant isolation have been manually tested. Automated testing and performance benchmarking are pending.
+Core inventory operations and all three api endpoints are implemented.
+Automated testing and performance optimization are in progress.
