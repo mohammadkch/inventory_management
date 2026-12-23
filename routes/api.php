@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Support\TenantContext;
 
 use App\Models\Product;
+use App\Services\InventoryService;
 
 Route::get('/test-tenant', function (TenantContext $tenantContext) {
     return response()->json($tenantContext->get());
@@ -20,3 +21,9 @@ Route::post('/test-products', function () {
         'unit_price' => 500,
     ]);
 });
+
+
+Route::post('/test-stock-in', function (InventoryService $inventoryService) {
+    return $inventoryService->stockIn(5, 1, 100, 'REF-001');
+});
+
