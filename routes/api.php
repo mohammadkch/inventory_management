@@ -32,3 +32,7 @@ Route::post('/test-stock-out', function (InventoryService $inventoryService) {
     // return $inventoryService->stockOut(5, 1, 50, 'REF-002');
     return $inventoryService->stockOut(5, 1, 200, 'REF-003'); // for testing insufficient exception
 });
+
+Route::post('/test-transfer', function (InventoryService $inventoryService) {
+    return $inventoryService->transfer(5, 1, 2, 50, 'REF-004');
+});

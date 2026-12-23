@@ -83,6 +83,65 @@ class InventoryService
         }
     }
 
+    public function transfer(int $product_id, int $from_warehouse_id, int $to_warehouse_id, int $quantity, ?string $reference = null): StockMovement
+    {
+        if ($quantity <= 0) {
+            throw new \InvalidArgumentException('Quantity must be positive.');
+        }
+
+        if ($from_warehouse_id === $to_warehouse_id) {
+            throw new \InvalidArgumentException(
+                'Source and destination warehouses must be different.'
+            );
+        }
+
+        DB::beginTransaction();
+
+        try {
+            $warehouse_ids = [$from_warehouse_id, $to_warehouse_id];
+            sort($warehouse_ids);
+
+            $levels = [];
+
+            foreach ($warehouse_ids as $warehouse_id) {
+                $levels[$warehouse_id] = $this->lockStockLevel(
+                    $product_id,
+                    $warehouse_id
+                );
+            }
+
+            $source = $levels[$from_warehouse_id];
+            $destination = $levels[$to_warehouse_id];
+
+            if ($source->quantity < $quantity) {
+                throw new InsufficientStockException();
+            }
+
+            $source->decrement('quantity', $quantity);
+            $destination->increment('quantity', $quantity);
+
+            $movement = StockMovement::create([
+                'product_id' => $product_id,
+                'warehouse_id' => $from_warehouse_id,
+                'type' => 'transfer',
+                'quantity' => $quantity,
+                'reference' => $reference,
+                'meta' => [
+                    'from_warehouse_id' => $from_warehouse_id,
+                    'to_warehouse_id' => $to_warehouse_id,
+                ],
+            ]);
+
+            DB::commit();
+
+            return $movement;
+
+        } catch (\Throwable $e) {
+            DB::rollBack();
+            throw $e;
+        }
+    }
+
     private function lockStockLevel(int $product_id, int $warehouse_id): StockLevel
     {
         $tenant_id = app(TenantContext::class)->get()->id; // because of using raw query, i must use tenant_id because scope does't work
