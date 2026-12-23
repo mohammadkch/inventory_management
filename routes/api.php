@@ -6,6 +6,8 @@ use App\Support\TenantContext;
 use App\Models\Product;
 use App\Services\InventoryService;
 
+use App\Http\Controllers\Api\StockMovementController;
+
 Route::get('/test-tenant', function (TenantContext $tenantContext) {
     return response()->json($tenantContext->get());
 });
@@ -36,3 +38,6 @@ Route::post('/test-stock-out', function (InventoryService $inventoryService) {
 Route::post('/test-transfer', function (InventoryService $inventoryService) {
     return $inventoryService->transfer(5, 1, 2, 50, 'REF-004');
 });
+/////////////
+
+Route::post('/stock-movements', [StockMovementController::class, 'store']);

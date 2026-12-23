@@ -112,7 +112,6 @@ class InventoryService
 
             $source = $levels[$from_warehouse_id];
             $destination = $levels[$to_warehouse_id];
-
             if ($source->quantity < $quantity) {
                 throw new InsufficientStockException();
             }
